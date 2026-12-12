@@ -1,29 +1,11 @@
 # sheets-orders
 
-Simple CRM for a small shop in Google Sheets. Written in Apps Script, sends notifications to Telegram.
+Small crm for a shop in google sheets, written in apps script. Orders, stock and reports, notifications go to telegram.
 
-This is a demo, the shop and the data are made up.
+When you add an order (client and product from the list) the script fills number, date, price and sum automaticaly. Status changed to shipped - it takes the items from the stock sheet, cancelled - puts them back. Report for this month or any period, it also sends it to telegram as pdf. There is a button that fills 300 test orders so you can try it.
 
-## What it does
+web.js is for the site ([coffee-landing](https://github.com/mironov-nikita/coffee-landing)), doGet gives the catalog and doPost takes orders
 
-- you add an order (client + product from the list), the script fills in the number, date, price and sum
-- order statuses with colors, every change goes to Telegram
-- when an order is shipped, the products are taken from the stock sheet, if it's cancelled they come back
-- products that are running out are red
-- report for a month or any period: sum, average check, top products, managers. Also sent to Telegram as PDF
-- test data: 300 orders in one click
+To run: create a google sheet, Extensions > Apps Script, copy files from `src/` there (or `clasp push`). Reload the sheet, in CRM menu click "Налаштувати таблицю", then "Підключити Telegram" and paste bot token and chat id. Token is stored in user properties, not in the sheet.
 
-## How to run
-
-1. Create a Google Sheet, open Extensions -> Apps Script and copy the files from `src/` (or use `clasp push`)
-2. Reload the sheet, open the CRM menu -> "Налаштувати таблицю"
-3. CRM -> "Підключити Telegram": bot token and chat id
-4. CRM -> "Заповнити тестовими даними" to try it
-
-The bot token is saved in your user properties, not in the code or the sheet.
-
-## Not done
-
-- Telegram part is not tested live yet
-- collecting orders from several sheets into one
-- orders from a website form
+TODO: collect orders from several sheets into one
