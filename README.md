@@ -1,30 +1,29 @@
 # sheets-orders
 
-Mini CRM for a small online shop in Google Sheets + Apps Script, with notifications in Telegram.
+Simple CRM for a small shop in Google Sheets. Written in Apps Script, sends notifications to Telegram.
 
-Demo project: the shop (coffee and tea) is made up, all data is test data.
+This is a demo, the shop and the data are made up.
 
 ## What it does
 
-- **Orders sheet.** A manager types a client and picks a product from the list. The script fills in the order number, date, price and sum, and sends "new order" to Telegram.
-- **Statuses.** New, confirmed, shipped, delivered, cancelled, each with its own color. Every status change goes to Telegram.
-- **Stock.** When an order is shipped, the products are taken from the stock sheet. If an order is cancelled after that, they go back. Products below the minimum are red, and Telegram gets a message when it happens.
-- **Reports.** CRM menu -> report for this month or any period: number of orders, sum, average check, by status, top products, by manager. The report is also sent to Telegram as a PDF.
-- **Test data.** One click fills 300 orders for the last 3 months.
+- you add an order (client + product from the list), the script fills in the number, date, price and sum
+- order statuses with colors, every change goes to Telegram
+- when an order is shipped, the products are taken from the stock sheet, if it's cancelled they come back
+- products that are running out are red
+- report for a month or any period: sum, average check, top products, managers. Also sent to Telegram as PDF
+- test data: 300 orders in one click
 
-Everything is read and written in one `getValues` / `setValues` per edit, so it doesn't slow down on thousands of rows.
+## How to run
 
-## Setup
+1. Create a Google Sheet, open Extensions -> Apps Script and copy the files from `src/` (or use `clasp push`)
+2. Reload the sheet, open the CRM menu -> "Налаштувати таблицю"
+3. CRM -> "Підключити Telegram": bot token and chat id
+4. CRM -> "Заповнити тестовими даними" to try it
 
-1. Create a Google Sheet, open Extensions -> Apps Script.
-2. Copy the files from `src/` there (or `clasp push`).
-3. Reload the sheet, a **CRM** menu appears. Click "Налаштувати таблицю" and allow access.
-4. "Підключити Telegram": paste the bot token from @BotFather and your chat id (@userinfobot shows it). Write /start to the bot first.
-5. "Заповнити тестовими даними" if you want to try it on demo data.
+The bot token is saved in your user properties, not in the code or the sheet.
 
-The token is kept in user properties, it doesn't get into copies of the sheet.
+## Not done
 
-## Not done yet
-
-- collecting orders from several manager sheets into one master sheet
-- web form endpoint (`doPost`) for orders from a site
+- Telegram part is not tested live yet
+- collecting orders from several sheets into one
+- orders from a website form
